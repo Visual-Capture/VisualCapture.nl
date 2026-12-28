@@ -378,16 +378,23 @@ html {
 }
 @media (max-width: 680px) {
   .service-header {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.9rem;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
     padding-bottom: 0.25rem;
   }
   .service-header a:first-child {
     grid-column: 1;
+    display: grid;
+    align-items: center;
+    min-height: 44px;
   }
-  .service-header .service-link {
-    justify-self: center;
+  .service-header picture img {
+    width: clamp(6.25rem, 28vw, 7.5rem);
+  }
+}
+@media (max-width: 360px) {
+  .service-header .service-link img {
+    display: none;
   }
 }
 @media screen and (min-width: 1501px) {

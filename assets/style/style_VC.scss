@@ -420,18 +420,26 @@ html {
 
 @media (max-width: 680px) {
   .service-header {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: .9rem;
+    grid-template-columns: auto 1fr;
+    gap: .75rem;
     padding-bottom: .25rem;
 
     a:first-child {
       grid-column: 1;
+      display: grid;
+      align-items: center;
+      min-height: 44px;
     }
 
-    .service-link {
-      justify-self: center;
+    picture img {
+      width: clamp(6.25rem, 28vw, 7.5rem);
     }
+  }
+}
+
+@media (max-width: 360px) {
+  .service-header .service-link img {
+    display: none;
   }
 }
 

@@ -25,7 +25,7 @@ body {
 .sub {
   margin-top: 0.1em;
   font: 0.8em ExtraLight, sans-serif;
-  color: var(--yellow);
+  color: var(--accent-text);
 }
 
 .main {
@@ -74,7 +74,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  color: var(--green);
+  color: var(--accent-text);
   font: 0.8rem Medium, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -103,7 +103,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 8/7;
+  aspect-ratio: 8/9;
   object-fit: cover;
   border-radius: 15px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
@@ -243,8 +243,7 @@ body {
     width: 20em;
   }
   .VC_arrow {
-    width: 10vw;
-    width: 10vmin;
+    width: min(10vmin, 6.5rem);
     display: inline-block;
     margin-bottom: 1em;
   }
@@ -256,8 +255,7 @@ body {
   }
   .VC_option_title {
     display: inline-block;
-    font: 4.3vw Fancy-Regular, sans-serif;
-    font: 4.2vmin Fancy-Regular, sans-serif;
+    font: min(4.2vmin, 2.75rem) Fancy-Regular, sans-serif;
     color: var(--white);
   }
 }

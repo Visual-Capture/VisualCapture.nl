@@ -1,7 +1,7 @@
 body {
   font: 20px Medium, sans-serif;
-  color: var(--dark);
-  background-color: var(--white);
+  color: var(--page-text);
+  background-color: var(--page-background);
   margin: 0;
 }
 
@@ -27,8 +27,17 @@ h4 {
   overflow-y: hidden;
 }
 
-.webLandingImage {
-  width: 100%;
+.hero-laptop {
+  position: relative;
+  background: url("../images/webproducts/intro/webp/webLandingImageDesktop.webp") 79.17% bottom/200% auto;
+}
+.hero-laptop .hero-slides {
+  overflow: hidden;
+  left: 20%;
+  top: 28.3%;
+  width: 60.85%;
+  height: 53%;
+  border-radius: 1.5%;
 }
 
 .card-container {
@@ -100,12 +109,12 @@ h4 {
 
 .side-fades:before {
   left: 0;
-  background: linear-gradient(90deg, var(--white) 20%, transparent 100%);
+  background: linear-gradient(90deg, var(--page-background) 20%, transparent 100%);
 }
 
 .side-fades:after {
   right: 0;
-  background: linear-gradient(90deg, transparent 0%, var(--white) 80%);
+  background: linear-gradient(90deg, transparent 0%, var(--page-background) 80%);
 }
 
 @media screen and (min-width: 1200px) {
@@ -142,7 +151,7 @@ h4 {
 .work_deliverables .swiper-slide {
   display: block;
   text-align: center;
-  background-color: var(--extrawhite);
+  background-color: var(--card-color);
   border-radius: 10px;
   padding: 2.5em 0.5em 2em 0.5em;
   height: 12em;
@@ -289,11 +298,16 @@ h4 {
   filter: invert(10%);
 }
 
+.carousel--wrap {
+  width: max-content;
+  touch-action: pan-y pinch-zoom;
+}
+
 .VC_carousel {
   position: relative;
   display: inline-block;
-  width: 60vw;
-  max-width: 48em;
+  vertical-align: top;
+  width: min(60vw, 48em);
   margin: 3em 0.5em;
 }
 .VC_carousel:first-child {
@@ -322,6 +336,7 @@ h4 {
   margin: 2em 1em 1em 1.5em;
 }
 .VC_carousel .VC_work_content .VC_work_description {
+  color: var(--dark);
   position: absolute;
   width: auto;
   margin: auto 1em 1em 1.5em;
@@ -364,7 +379,6 @@ h4 {
     font: 0.8em ExtraLight, sans-serif;
     height: 4em;
   }
-
   .VC_work_container .work_content {
     margin: 10% 10% 0;
   }
@@ -399,7 +413,6 @@ h4 {
     font: 0.8em ExtraLight, sans-serif;
     height: auto;
   }
-
   .VC_work_container .work_content {
     margin: 10% 10% 0;
   }
@@ -409,41 +422,36 @@ h4 {
   .VC_work_container .work_content .main {
     font: 2.5em Fancy-Regular, sans-serif;
   }
-
-  .VC_carousel {
-    position: relative;
-    width: fit-content;
-    margin: 0.5em;
+}
+@media (min-width: 768px) and (max-width: 1150px) {
+  .carousel .VC_carousel {
+    width: min(86vw, 46em);
   }
-  .VC_carousel .VC_work_background {
-    position: relative;
+}
+@media (max-width: 767px) {
+  .carousel .VC_carousel {
+    width: min(78vw, 19rem);
+    margin-block: 0.5em;
   }
-  .VC_carousel .VC_work_content {
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-  .VC_carousel .VC_work_content .VC_work_logo {
-    margin: 1em;
-    margin-top: 2em;
-    width: 10em;
-  }
-  .VC_carousel .VC_work_content .VC_work_description {
-    position: relative;
+  .carousel .VC_carousel .VC_work_content {
     text-align: center;
-    width: auto;
-    margin: 0.5em;
-    bottom: 0;
+    align-content: space-evenly;
   }
-  .VC_carousel .VC_work_content .work_picture_holder {
-    position: relative;
+  .carousel .VC_carousel .VC_work_content .VC_work_logo {
+    width: 65%;
+    margin: 0;
   }
-  .VC_carousel .VC_work_content .work_picture_holder .VC_work {
+  .carousel .VC_carousel .VC_work_content .VC_work_description {
+    position: static;
+    margin: 1.2em 1.4em 0;
+    line-height: 1.4;
+  }
+  .carousel .VC_carousel .VC_work_content .work_picture_holder .VC_work {
     position: relative;
+    display: block;
     width: 80%;
-    margin-left: auto;
-    right: 0;
-    top: 0;
+    margin: auto;
+    top: auto;
     transform: none;
   }
 }
@@ -479,7 +487,6 @@ h4 {
     font: 0.8em ExtraLight, sans-serif;
     height: auto;
   }
-
   .VC_work_container .work_content {
     margin: 10% 10% 0;
   }
@@ -497,43 +504,84 @@ h4 {
     margin-top: 0.1em;
     font: 0.8em ExtraLight, sans-serif;
   }
+}
+.VC_carousel div.VC_work_background {
+  aspect-ratio: 1200/532;
+}
+@media (max-width: 767px) {
+  .VC_carousel div.VC_work_background {
+    aspect-ratio: 314/720;
+  }
+}
 
-  .VC_carousel {
-    position: relative;
-    width: fit-content;
-    margin: 0.5em;
+.case-oig .VC_work_background {
+  background: linear-gradient(135deg, #29394d, #165953);
+}
+.case-oig .VC_work_content .VC_work_logo {
+  filter: brightness(0) invert(1);
+}
+.case-oig .VC_work_content .VC_work_description {
+  color: white;
+}
+.case-oig .VC_work_content .work_picture_holder .VC_work {
+  width: 94%;
+  border-radius: 0.6em;
+}
+@media (max-width: 767px) {
+  .case-oig .VC_work {
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: 70% center;
   }
-  .VC_carousel .VC_work_background {
-    position: relative;
+}
+
+.case-justestate .VC_work_background {
+  background: linear-gradient(120deg, #fff5eb, #ffc38c);
+}
+.case-justestate .VC_work img {
+  display: block;
+  width: 76%;
+  margin-left: 20%;
+  border-radius: 0.4em;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+}
+.case-justestate .VC_work img:last-child {
+  position: absolute;
+  bottom: -3%;
+  width: 19%;
+  margin-left: 1%;
+  border: 3px solid #222;
+  border-radius: 0.7em;
+}
+@media (max-width: 767px) {
+  .case-justestate .VC_work img:first-child {
+    display: none;
   }
-  .VC_carousel .VC_work_content {
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-  .VC_carousel .VC_work_content .VC_work_logo {
-    margin: 1em;
-    margin-top: 2em;
+  .case-justestate .VC_work img:last-child {
+    position: static;
     width: 75%;
+    margin: auto;
   }
-  .VC_carousel .VC_work_content .VC_work_description {
-    font: 0.6em Regular, sans-serif;
-    position: relative;
-    text-align: center;
-    width: auto;
-    margin: 0.5em;
-    bottom: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .visual-capture-container {
+    --card-color: #222426;
   }
-  .VC_carousel .VC_work_content .work_picture_holder {
-    position: relative;
+  .card {
+    background-color: rgba(255, 255, 255, 0.12);
   }
-  .VC_carousel .VC_work_content .work_picture_holder .VC_work {
-    position: relative;
-    width: 80%;
-    margin-left: auto;
-    right: 0;
-    top: 0;
-    transform: none;
+  .card-picture {
+    filter: invert(0.75) hue-rotate(180deg) brightness(1.75);
+  }
+  .circle_blur_gold {
+    opacity: 0.25;
+  }
+  .carousel .carousel--progress {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .carousel .carousel--progress-bar {
+    background: var(--white);
   }
 }
 

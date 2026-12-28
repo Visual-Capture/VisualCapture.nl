@@ -38,10 +38,8 @@ class DragScroll {
     }
 
     calculate() {
-        this.progress = 0
-        this.wrapWidth = this.$items[0].clientWidth * this.$items.length + 150
-        this.$wrap.style.width = `${this.wrapWidth}px`
-        this.maxScroll = this.wrapWidth - this.$el.clientWidth
+        this.maxScroll = Math.max(0, this.$wrap.offsetWidth - this.$el.clientWidth)
+        this.move()
     }
 
     handleWheel(e) {
@@ -50,15 +48,15 @@ class DragScroll {
     }
 
     handleTouchStart(e) {
-        e.preventDefault()
+        if (e.type === 'mousedown') e.preventDefault()
         this.dragging = true
-        this.startX = e.clientX || e.touches[0].clientX
+        this.startX = e.clientX ?? e.touches[0].clientX
         this.$el.classList.add('dragging')
     }
 
     handleTouchMove(e) {
         if (!this.dragging) return false
-        const x = e.clientX || e.touches[0].clientX
+        const x = e.clientX ?? e.touches[0].clientX
         this.progress += (this.startX - x) * 2.5
         this.startX = x
         this.move()
@@ -77,12 +75,13 @@ class DragScroll {
 
     events() {
         const work_content = document.getElementById("work_content")
-        work_content.addEventListener('resize', this.calculate)
+        window.addEventListener('resize', this.calculate)
         work_content.addEventListener('wheel', this.handleWheel)
         //
         this.$el.addEventListener('touchstart', this.handleTouchStart)
         work_content.addEventListener('touchmove', this.handleTouchMove)
         work_content.addEventListener('touchend', this.handleTouchEnd)
+        work_content.addEventListener('touchcancel', this.handleTouchEnd)
         //
         work_content.addEventListener('mousedown', this.handleTouchStart)
         work_content.addEventListener('mousemove', this.handleTouchMove)
@@ -93,7 +92,7 @@ class DragScroll {
     raf() {
         // requestAnimationFrame(this.raf)
         this.x = lerp(this.x, this.progress, 0.12)
-        this.playrate = this.x / this.maxScroll
+        this.playrate = this.maxScroll ? this.x / this.maxScroll : 1
         //
         this.$wrap.style.transform = `translateX(${-this.x}px)`
         this.$bar.style.transform = `scaleX(${.18 + this.playrate * .82})`
@@ -105,7 +104,7 @@ class DragScroll {
         this.scale = lerp(this.scale, this.speed, 0.1)
         this.$items.forEach(i => {
             i.style.transform = `scale(${1 - Math.abs(this.speed) * 0.002})`
-            i.querySelector('img').style.transform = `scaleX(${1 + Math.abs(this.speed) * 0.003})`
+            i.querySelector('.VC_work_background').style.transform = `scaleX(${1 + Math.abs(this.speed) * 0.003})`
         })
 
     }
@@ -131,5 +130,3 @@ const raf = () => {
     scroll.raf()
 }
 raf()
-
-console.log("testend");

@@ -2,12 +2,8 @@
     --green: #00382F;
     --blue: #14274A;
     --yellow: #D0B866;
-    /*day white mode*/
     --white: #F5F5F7;
     --dark: #121313;
-    /*night dark mode*/
-    /*--white: #121313;*/
-    /*--dark: #F5F5F7;*/
 }
 
 ::-moz-selection {
@@ -36,8 +32,8 @@ html {
 
 body {
     font: 20px Medium, sans-serif;
-    color: var(--dark);
-    background-color: var(--white);
+    color: var(--page-text, var(--dark));
+    background-color: var(--page-background, var(--white));
     margin: 0;
     /*overflow-x: hidden;*/
 }

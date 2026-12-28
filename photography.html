@@ -8,6 +8,7 @@
 <!--░░░╚═╝░░░╚═╝╚═════╝░░╚═════╝░╚═╝░░╚═╝╚══════╝  ░╚════╝░╚═╝░░╚═╝╚═╝░░░░░░░░╚═╝░░░░╚═════╝░╚═╝░░╚═╝╚══════╝-->
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google tag (gtag.js) -->
@@ -32,8 +33,8 @@
 
     <meta name="author" content="Vincent Maximus">
     <title>Fotografie | Visual Capture</title>
-    <meta name="description" content="Het vast leggen van jouw visie. Business portret, koppel, en trouwfotografie">
-    <meta name="keywords" content="fotografie, businesshoot, coupleshoot, bruiloft, wedding">
+    <meta name="description" content="Bekijk onze fotografie van vastgoed, evenementen en bruiloften.">
+    <meta name="keywords" content="vastgoedfotografie, evenementenfotografie, trouwfotografie">
 
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/general/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/general/icons/favicon-32x32.png">
@@ -41,7 +42,7 @@
     <link rel="manifest" href="assets/images/general/icons/site.webmanifest">
     <link rel="mask-icon" href="assets/images/general/icons/safari-pinned-tab.svg" color="#00382f">
     <meta name="msapplication-TileColor" content="#00382f">
-    <meta name="theme-color" content="#111">
+    <meta name="theme-color" content="#121313">
 
 
     <link rel="stylesheet" href="assets/style/fonts.css">
@@ -49,6 +50,9 @@
     <link rel="stylesheet" href="assets/style/style_VC.css">
     <link rel="stylesheet" href="assets/style/style_photography.css">
     <script defer src="assets/js/reveal.js"></script>
+    <script type="module" src="assets/js/hero.js"></script>
+    <script type="module" src="assets/js/portfolio.js"></script>
+    <script defer src="assets/js/footer.js"></script>
 </head>
 <body>
 
@@ -65,18 +69,18 @@
         </svg>
     </div>
 
-    <a href="../">
-        <picture>
-            <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoWhite.webp">
-            <source type="image/png" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoWhite.png">
-            <img class="VC_logo" alt="Logo White Visual Capture">
-        </picture>
-        <picture>
-            <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoMini.webp">
-            <source type="image/png" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoMini.png">
-            <img class="VC_logo_mini" alt="Logo White Visual Capture">
-        </picture>
-    </a>
+    <header class="service-header">
+        <a href="./" aria-label="Visual Capture, home">
+            <picture>
+                <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoWhiteSmall.webp">
+                <img src="assets/images/general/VC_logo/png/VisualCaptureLogoWhiteSmall.png" alt="Visual Capture">
+            </picture>
+        </a>
+        <a class="service-link" href="#contact">
+            Neem contact op
+            <img src="assets/images/general/VC-arrow.svg" alt="">
+        </a>
+    </header>
 
     <div class="menu-bar">
         <svg  class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="59" height="32" viewBox="0 0 208 114">
@@ -94,226 +98,94 @@
         <a href="webproducts" class="menu-item web-color">Webproducten</a>
     </div>
 
-
-    <picture class="picture-holder">
-        <source media="(min-width: 1200px)" type="image/webp"
-                srcset="assets/images/photography/intro/webp/photoLandingImageDesktop.webp">
-        <source media="(min-width: 1200px)" type="image/png"
-                srcset="assets/images/photography/intro/png/photoLandingImageDesktop.png">
-
-        <source media="(min-width: 768px)" type="image/webp"
-                srcset="assets/images/photography/intro/webp/photoLandingImage.webp">
-        <source media="(min-width: 768px)" type="image/png"
-                srcset="assets/images/photography/intro/png/photoLandingImage.png">
-
-        <source type="image/webp" srcset="assets/images/photography/intro/webp/photoLandingImageMobile.webp">
-        <source type="image/png" srcset="assets/images/photography/intro/png/photoLandingImageMobile.png">
-
-        <img class="photoLandingImage revealUpImg" alt="photography landing image">
-    </picture>
-
-
-    <div class="welcomeContainer">
-        <div class="title revealUp">
-            Het vast leggen van jouw visie
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy revealUp">
+            <div class="hero-label">Fotografie</div>
+            <h1 id="hero-title" class="hero-captions">
+                <span class="is-active">Beelden die je bijblijven.</span>
+                <span>Een huis vol licht.</span>
+                <span>Jullie dag in beeld.</span>
+                <span>De sfeer van het moment.</span>
+            </h1>
+            <p class="hero-captions">
+                <span class="is-active">Van de eerste blik tot de laatste dans. We leggen jullie bruiloft vast zoals jullie die beleven.</span>
+                <span>Met vastgoedfotografie laten we zien hoe de kamers in elkaar overlopen en waar het licht binnenvalt.</span>
+                <span>Even samen tussen alle gasten door. We nemen de tijd voor trouwfoto’s waarop jullie jezelf herkennen.</span>
+                <span>Van het koor tot de achterste rij. We fotograferen de mensen die jouw evenement bijzonder maken.</span>
+            </p>
+            <a class="service-link" href="#portfolio">
+                Bekijk ons portfolio
+                <img src="assets/images/general/VC-arrow.svg" alt="">
+            </a>
         </div>
-        <div class="sub revealUp">
-            Jouw helpen het moment te herbeleven, het moment dat je het beleefde
-        </div>
-        <a href="#" class="callToAction revealUp">
-            <div class="text">
-                Neem contact op
+        <div class="hero-image revealUpImg" role="group" aria-label="Bruiloften, vastgoed en evenementen">
+            <div class="hero-slides">
+                <img class="is-active" src="assets/images/photography/portfolio/weddings/webp/wedding.webp" alt="Bruidspaar op een bospad" fetchpriority="high">
+                <img src="assets/images/photography/portfolio/estate/webp/estate_1.webp" alt="Lichte woonkamer met open keuken">
+                <img src="assets/images/photography/portfolio/weddings/webp/wedding_7.webp" alt="Bruidspaar in de tuin van een landhuis">
+                <img src="assets/images/photography/portfolio/events/webp/events_8.webp" alt="Koor tijdens de parochiedag in Achterveld">
             </div>
-            <img class="VC_arrow" src="assets/images/general/VC_arrow_white.svg"
-                 alt="call To Action, Pretty Arrow, Go to"/>
-        </a>
-    </div>
-
-    <a href="#" class="callToActionMobile" style="display: none">
-        <div class="text">
-            Neem contact op
         </div>
-        <img class="VC_arrow" src="assets/images/general/VC_arrow_white.svg" alt="call To Action, Pretty Arrow, Go to"/>
-        <img class="VC_arrow_gold" style="display: none" src="assets/images/general/VC-arrow.svg"
-             alt="call To Action, Pretty Arrow, Go to"/>
-    </a>
-
+    </section>
 
 </div>
-<div class="Visual_Capture_portfolio mt-5 pt-5">
+<div class="Visual_Capture_portfolio" id="portfolio">
 
     <!--Vastgoed-->
     <div class="circle_blur_gold"></div>
-    <div class="portfolio-container">
-        <div class="m-0 p-0 ">
-            <div class="row m-0 p-0">
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro">
-                        <div class="title revealUp">
-                            <div class="sub">
-                                Capture
-                            </div>
-                            <div class="main">
-                                Vastgoed
-                            </div>
-                        </div>
-                        <picture>
-                            <source type="image/webp" srcset="assets/images/photography/portfolio/estate/webp/estate.webp">
-                            <source type="image/png" srcset="assets/images/photography/portfolio/estate/png/estate.png">
-                            <img class="portrait revealUpImg" alt="">
-                        </picture>
-                    </div>
+    <div class="portfolio-container service-width" id="vastgoed">
+        <div class="portfolio-intro portfolio-estate">
+            <div class="title revealUp">
+                <div class="sub">
+                    Capture
                 </div>
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro-content">
-                        <div class="row m-0 p-0">
-                            <div class="subTitle ">
-                                <div class="main revealUp">
-                                    Vastgoed met
-                                    karakter
-                                </div>
-                                <div class="description revealUp">
-                                    Fotografie die jouw woning of appartement tot leven brengt – met oog voor elk detail.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row m-0 p-0">
-                            <div class="col-lg-6 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/estate/webp/estate_1.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/estate/png/estate_1.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/estate/webp/estate_2.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/estate/png/estate_2.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/estate/webp/estate_3.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/estate/png/estate_3.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/estate/webp/estate_4.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/estate/png/estate_4.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
+                <div class="main">
+                    Vastgoed
                 </div>
             </div>
+            <div class="portfolio-feature revealUpImg">
+                <img src="assets/images/photography/portfolio/estate/webp/estate.webp" loading="lazy" alt="Studio met zithoek, bed en hoge kamerplant">
+                <img src="assets/images/photography/portfolio/estate/webp/estate_5.webp" loading="lazy" alt="Zonnige studio met daklicht en ronde eettafel" aria-hidden="true">
+            </div>
         </div>
-    </div>
-    <!--spacing-->
-
-    <!--business-->
-    <div class="portfolio-container">
-        <div class="m-0 p-0 ">
-            <div class="row m-0 p-0">
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro">
-                        <div class="title revealUp">
-                            <div class="sub">
-                                Capture
-                            </div>
-                            <div class="main">
-                                Business
-                            </div>
-                        </div>
-                        <picture>
-                            <source type="image/webp" srcset="assets/images/photography/portfolio/business/webp/business.webp">
-                            <source type="image/png" srcset="assets/images/photography/portfolio/business/png/business.png">
-                            <img class="portrait revealUpImg" alt="">
-                        </picture>
-                    </div>
+        <div class="portfolio-intro-content">
+            <div class="subTitle">
+                <div class="main revealUp">
+                    Vastgoed met
+                    karakter
                 </div>
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro-content">
-                        <div class="row m-0 p-0">
-                            <div class="subTitle ">
-                                <div class="main revealUp">
-                                    Beelden spreken in
-                                    bedrijfsfotografie
-                                </div>
-                                <div class="description revealUp">
-                                    Professionele businessfotografie om jouw merk en professionaliteit in de beeld te
-                                    zetten.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row m-0 p-0">
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business1.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business1.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business2.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business2.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business3.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business3.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business4.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business4.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business5.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business5.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/business/webp/business6.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/business/png/business6.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
+                <div class="description revealUp">
+                    Fotografie die jouw woning of appartement tot leven brengt – met oog voor elk detail.
+                </div>
+            </div>
+            <div class="portfolio-thumbnails">
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_1.webp" loading="lazy" alt="Lichte woonkamer met open keuken">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_19.webp" loading="lazy" alt="Zolderkamer met een blauw bed, een fauteuil en een dakkapel" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_8.webp" loading="lazy" alt="Blauwe hoekbank in de woonkamer" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_6.webp" loading="lazy" alt="Ontbijttafel met croissants en wijnglazen">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_2.webp" loading="lazy" alt="Badkamer met marmeren tegels" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_9.webp" loading="lazy" alt="Opgerolde handdoeken op een bed met roze kussens" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_14.webp" loading="lazy" alt="Zolderkamer met een donker bed en een zitje bij het raam">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_3.webp" loading="lazy" alt="Keuken met rode koelkast aan de eettafel" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_20.webp" loading="lazy" alt="Grijze hoekkeuken met verlichte afzuigkap en borrelplank" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_10.webp" loading="lazy" alt="Slaapkamer met een foto van Eindhoven boven het bed">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_4.webp" loading="lazy" alt="Slaapkamer met blauwe handdoeken" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_11.webp" loading="lazy" alt="Doorkijk naar de studio langs een ovale spiegel" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_17.webp" loading="lazy" alt="Woonkamer met open keuken en dakramen">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_7.webp" loading="lazy" alt="Televisie tegenover de bank" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_18.webp" loading="lazy" alt="Studio met een blauwe bank, gele kussens en een tweepersoonsbed">
+                    <img src="assets/images/photography/portfolio/estate/webp/estate_16.webp" loading="lazy" alt="Woonkamer met groene salontafel" aria-hidden="true">
                 </div>
             </div>
         </div>
@@ -324,96 +196,60 @@
     <div class="circle_blur_purple"></div>
 
     <!--Events-->
-    <div class="portfolio-container">
-        <div class="m-0 p-0 ">
-            <div class="row m-0 p-0">
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro">
-                        <div class="title revealUp">
-                            <div class="sub">
-                                Capture
-                            </div>
-                            <div class="main">
-                                Events
-                            </div>
-                        </div>
-                        <picture>
-                            <source type="image/webp" srcset="assets/images/photography/portfolio/events/webp/events.webp">
-                            <source type="image/png" srcset="assets/images/photography/portfolio/events/png/events.png">
-                            <img class="portrait revealUpImg" alt="">
-                        </picture>
-                    </div>
+    <div class="portfolio-container service-width" id="events">
+        <div class="portfolio-intro">
+            <div class="title revealUp">
+                <div class="sub">
+                    Capture
                 </div>
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro-content">
-                        <div class="row m-0 p-0">
-                            <div class="subTitle">
-                                <div class="main revealUp revealUp">
-                                    Deel jouw evenement
-                                </div>
-                                <div class="description revealUp">
-                                    Vastleggen wat jouw evenement uniek maakt, om elk moment opnieuw te beleven en
-                                    te verspreiden.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row m-0 p-0">
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_1.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_1.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_2.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_2.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_3.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_3.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_4.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_4.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_5.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_5.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/events/webp/events_6.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/events/png/events_6.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
+                <div class="main">
+                    Events
+                </div>
+            </div>
+            <div class="portfolio-feature revealUpImg">
+                <img src="assets/images/photography/portfolio/events/webp/events.webp" loading="lazy" alt="Spreker met microfoon voor een volle zaal">
+                <img src="assets/images/photography/portfolio/events/webp/events_11.webp" loading="lazy" alt="Spreker en publiek bij een diploma-uitreiking" aria-hidden="true">
+            </div>
+        </div>
+        <div class="portfolio-intro-content">
+            <div class="subTitle">
+                <div class="main revealUp">
+                    Deel jouw evenement
+                </div>
+                <div class="description revealUp">
+                    Van de eerste spreker tot het applaus. Met foto’s en een aftermovie deel je de sfeer van jouw evenement.
+                </div>
+            </div>
+            <div class="portfolio-thumbnails">
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/events/webp/events_2.webp" loading="lazy" alt="Optreden op een buitenpodium">
+                    <img src="assets/images/photography/portfolio/events/webp/events_4.webp" loading="lazy" alt="Bezoekers tijdens een kerkdienst" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <a class="portfolio-video" href="https://www.youtube.com/watch?v=pwMw7Sgkj6U"
+                       aria-label="Speel Grotius – International Principled Leadership Conference 2026 af" aria-haspopup="dialog">
+                        <img src="https://i.ytimg.com/vi/pwMw7Sgkj6U/hqdefault.jpg" loading="lazy" alt="">
+                    </a>
+                    <img src="assets/images/photography/portfolio/events/webp/events_8.webp" loading="lazy" alt="Koor en publiek onder de gewelven van de kerk in Achterveld" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/events/webp/events_3.webp" loading="lazy" alt="Livemuziek onder blauwe podiumverlichting">
+                    <img src="assets/images/photography/portfolio/events/webp/events_5.webp" loading="lazy" alt="Spreker bij een bijeenkomst" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/events/webp/events_1.webp" loading="lazy" alt="Groepsfoto in de kerk">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/events/webp/events_10.webp" loading="lazy" alt="Confetti boven het publiek bij de Fontys-introductie">
+                    <img src="assets/images/photography/portfolio/events/webp/events_6.webp" loading="lazy" alt="Drummer op het podium" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/events/webp/events_13.webp" loading="lazy" alt="Koor en bezoekers tijdens de afscheidsviering in Barneveld" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <a class="portfolio-video" href="https://www.youtube.com/watch?v=aD-RFzL9kuU"
+                       aria-label="Speel Aftermovie BètaCareerEvent 2024 af" aria-haspopup="dialog">
+                        <img src="https://i.ytimg.com/vi/aD-RFzL9kuU/hqdefault.jpg" loading="lazy" alt="">
+                    </a>
+                    <img src="assets/images/photography/portfolio/events/webp/events_7.webp" loading="lazy" alt="Bezoekers bij de kerk tijdens de parochiedag in Achterveld" aria-hidden="true">
                 </div>
             </div>
         </div>
@@ -421,106 +257,68 @@
     <!--spacing-->
     <div class="spacer-10"></div>
     <!--wedding-->
-    <div class="portfolio-container">
-        <div class="m-0 p-0 ">
-            <div class="row m-0 p-0">
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro">
-                        <div class="title revealUp">
-                            <div class="sub">
-                                Capture
-                            </div>
-                            <div class="main">
-                                Bruiloften
-                            </div>
-                        </div>
-                        <picture>
-                            <source type="image/webp" srcset="assets/images/photography/portfolio/weddings/webp/wedding.webp">
-                            <source type="image/png" srcset="assets/images/photography/portfolio/weddings/png/wedding.png">
-                            <img class="portrait revealUpImg" alt="">
-                        </picture>
-                    </div>
+    <div class="portfolio-container service-width" id="bruiloften">
+        <div class="portfolio-intro">
+            <div class="title revealUp">
+                <div class="sub">
+                    Capture
                 </div>
-                <div class="col-lg-6 col-md-6 m-0 p-0">
-                    <div class="portfolio-intro-content">
-                        <div class="row m-0 p-0">
-                            <div class="subTitle">
-                                <div class="main revealUp">
-                                    Beleef de liefde opnieuw
-                                </div>
-                                <div class="description revealUp">
-                                    <p>Laat ons de mooiste momenten van jullie bruiloft vastleggen met onze prachtige en
-                                        artistieke bruiloftsfotografie.</p>
+                <div class="main">
+                    Bruiloften
+                </div>
+            </div>
+            <div class="portfolio-feature revealUpImg">
+                <img class="wedding-path" src="assets/images/photography/portfolio/weddings/webp/wedding_path.webp" loading="lazy" alt="Bruidspaar op een bospad">
+                <img class="wedding-forest" src="assets/images/photography/portfolio/weddings/webp/wedding_14.webp" loading="lazy" alt="Bruidspaar in een lichtstraal in het bos" aria-hidden="true">
+            </div>
+        </div>
+        <div class="portfolio-intro-content">
+            <div class="subTitle">
+                <div class="main revealUp">
+                    Beleef de liefde opnieuw
+                </div>
+                <div class="description revealUp">
+                    <p>Laat ons de mooiste momenten van jullie bruiloft vastleggen met onze prachtige en
+                        artistieke bruiloftsfotografie.</p>
 
-                                    <p>We werken samen met jullie om elk detail en elke emotie vast te leggen</p>
+                    <p>We werken samen met jullie om elk detail en elke emotie vast te leggen</p>
 
-                                    <p>
-                                        <small>
-                                            In samenwerking met <a class="link" href="https://getitonpicture.nl"
-                                                                   target="_blank">Get-it-on-Picture</a>
-                                        </small>
-                                    </p>
+                    <p>
+                        <small>
+                            In samenwerking met <a class="link" href="https://getitonpicture.nl"
+                                                   target="_blank">Get-it-on-Picture</a>
+                        </small>
+                    </p>
 
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row m-0 p-0">
-                            <div class="col-lg-4 col-md-6 col-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_1.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_1.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_2.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_2.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_3.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_3.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_4.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_4.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_5.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_5.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-6 m-0 p-0">
-                                <picture>
-                                    <source type="image/webp"
-                                            srcset="assets/images/photography/portfolio/weddings/webp/wedding_6.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/photography/portfolio/weddings/png/wedding_6.png">
-                                    <img class="mini-portraits revealUpImg" alt="">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
+                </div>
+            </div>
+            <div class="portfolio-thumbnails">
+                <div class="portfolio-tile revealUpImg">
+                    <img class="wedding-pergola" src="assets/images/photography/portfolio/weddings/webp/wedding_15.webp" loading="lazy" alt="Bruid en bruidegom onder een houten pergola">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_1.webp" loading="lazy" alt="Bruid en bruidegom voor een groene haag" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_13.webp" loading="lazy" alt="Bruidspaar voor een verlicht landhuis" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img class="wedding-bouquet" src="assets/images/photography/portfolio/weddings/webp/wedding_12.webp" loading="lazy" alt="Roze bruidsboeket voor een kerkraam">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_10.webp" loading="lazy" alt="Bruidsboeket met rode en witte rozen" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_11.webp" loading="lazy" alt="Bloemstuk met witte linten op de trouwauto" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_7.webp" loading="lazy" alt="Bruidspaar op het tuinpad voor een landhuis">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_4.webp" loading="lazy" alt="Bruidspaar met geheven armen tussen de bomen" aria-hidden="true">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_6.webp" loading="lazy" alt="Bruidspaar op een brug in het bos" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img class="wedding-ceremony" src="assets/images/photography/portfolio/weddings/webp/wedding_8.webp" loading="lazy" alt="Bruidspaar bij kaarslicht tijdens de kerkelijke ceremonie">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_2.webp" loading="lazy" alt="Huwelijksviering voor het altaar" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_16.webp" loading="lazy" alt="Trouwringen aan de handen van het bruidspaar">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_9.webp" loading="lazy" alt="Handen van het bruidspaar met gouden trouwringen" aria-hidden="true">
+                </div>
+                <div class="portfolio-tile revealUpImg">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_3.webp" loading="lazy" alt="Bruid met boeket in de armen van de bruidegom">
+                    <img src="assets/images/photography/portfolio/weddings/webp/wedding_5.webp" loading="lazy" alt="Bruidspaar met een rozenboeket" aria-hidden="true">
                 </div>
             </div>
         </div>
@@ -528,7 +326,29 @@
 </div>
 
 
-<div class="container mt-5">
+<template id="portfolio-controls">
+    <div class="hero-controls">
+        <button type="button" aria-label="Eerste hoofdfoto" aria-current="true"></button>
+        <button type="button" aria-label="Tweede hoofdfoto" aria-current="false"></button>
+        <button type="button" class="hero-playback"></button>
+    </div>
+    <button type="button" class="portfolio-shuffle" aria-label="Wissel de kleine foto’s" title="Wissel de kleine foto’s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/>
+        </svg>
+    </button>
+</template>
+
+<dialog class="portfolio-player" aria-label="Evenementenvideo">
+    <div>
+        <a class="link" target="_blank" rel="noopener">Bekijk op YouTube</a>
+        <button type="button" aria-label="Video sluiten" autofocus>×</button>
+    </div>
+    <iframe title="Evenementenvideo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</dialog>
+
+<div class="container service-width mt-5">
     <div class="row">
         <div class="col-12">
             <div class="welcome_visual_capture_content ">
@@ -550,7 +370,7 @@
 
 
 
-<div class="container mt-5">
+<div class="container service-width mt-5">
     <div class="row">
         <div class="col-12">
             <div class="welcome_visual_capture_content ">
@@ -621,7 +441,7 @@
     <div class="circle_blur_gold_footer"></div>
     <div class="circle_blur_blue_footer"></div>
 
-    <div class="footer-card container">
+    <div class="footer-card container service-width" id="contact">
         <div class="row m-0">
             <div class="col-lg-4 col-md-12 p-0">
                 <a href="index">
@@ -736,7 +556,7 @@
                         Privacy
                     </div>
                     <div class="copyright col-lg-6 col-md-12 p-0">
-                        @2023 Visual Capture
+                        &copy; <span class="copyright-year"></span> Visual Capture
                     </div>
                 </div>
             </div>

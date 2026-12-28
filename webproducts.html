@@ -9,6 +9,7 @@
 <!--░░░╚═╝░░░╚═╝╚═════╝░░╚═════╝░╚═╝░░╚═╝╚══════╝  ░╚════╝░╚═╝░░╚═╝╚═╝░░░░░░░░╚═╝░░░░╚═════╝░╚═╝░░╚═╝╚══════╝-->
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google tag (gtag.js) -->
@@ -40,7 +41,7 @@
 
     <meta name="author" content="Vincent Maximus">
     <title>WebProducten | Visual Capture</title>
-    <meta name="description" content="Het vast leggen van jouw visie. Groei jou bedrijf op het world wide web.">
+    <meta name="description" content="Ontwerp en ontwikkeling van websites op maat. Bekijk het werk van Visual Capture.">
     <meta name="keywords" content="Webdesign, Development, Doorontwikkeling, onlinemarketing, SEO">
 
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/general/icons/apple-touch-icon.png">
@@ -49,7 +50,8 @@
     <link rel="manifest" href="assets/images/general/icons/site.webmanifest">
     <link rel="mask-icon" href="assets/images/general/icons/safari-pinned-tab.svg" color="#00382f">
     <meta name="msapplication-TileColor" content="#00382f">
-    <meta name="theme-color" content="#F5F5F7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121313">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
 
 
     <link rel="stylesheet" href="assets/style/fonts.css">
@@ -60,6 +62,8 @@
     <link rel="stylesheet" href="assets/style/style_webproducts.css">
     <link rel="stylesheet" href="assets/style/swiper-bundle.min.css">
     <script defer src="assets/js/reveal.js"></script>
+    <script type="module" src="assets/js/hero.js"></script>
+    <script defer src="assets/js/footer.js"></script>
 </head>
 <body>
 <div class="visual-capture-container">
@@ -75,18 +79,19 @@
     </div>
 
 
-    <a href="../">
-        <picture>
-            <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoWhite.webp">
-            <source type="image/png" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoWhite.png">
-            <img class="VC_logo" alt="Logo White Visual Capture">
-        </picture>
-        <picture>
-            <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoMini.webp">
-            <source type="image/png" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoMini.png">
-            <img class="VC_logo_mini" alt="Logo White Visual Capture">
-        </picture>
-    </a>
+    <header class="service-header">
+        <a href="./" aria-label="Visual Capture, home">
+            <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoWhiteSmall.png">
+                <source type="image/webp" srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoBlackSmall.webp">
+                <img src="assets/images/general/VC_logo/png/VisualCaptureLogoBlackSmall.png" alt="Visual Capture">
+            </picture>
+        </a>
+        <a class="service-link" href="#contact">
+            Neem contact op
+            <img src="assets/images/general/VC-arrow.svg" alt="">
+        </a>
+    </header>
 
     <div class="menu-bar">
         <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="59" height="32" viewBox="0 0 208 114">
@@ -106,51 +111,24 @@
         <a href="webproducts" class="menu-item web-color">Webproducten</a>
     </div>
 
-    <picture class="picture-holder">
-        <source media="(min-width: 1200px)" type="image/webp"
-                srcset="assets/images/webproducts/intro/webp/webLandingImageDesktop.webp">
-        <source media="(min-width: 1200px)" type="image/png"
-                srcset="assets/images/webproducts/intro/png/webLandingImageDesktop.png">
-
-        <source media="(min-width: 768px)" type="image/webp"
-                srcset="assets/images/webproducts/intro/webp/webLandingImage.webp">
-        <source media="(min-width: 768px)" type="image/png"
-                srcset="assets/images/webproducts/intro/png/webLandingImage.png">
-
-        <source type="image/webp" srcset="assets/images/webproducts/intro/webp/webLandingImageMobile.webp">
-        <source type="image/png" srcset="assets/images/webproducts/intro/png/webLandingImageMobile.png">
-
-        <img class="webLandingImage revealUpImg" alt="webproducts landing image">
-    </picture>
-
-
-    <div class="welcomeContainer">
-        <h1 class="title revealUp">
-            Het vast leggen van jouw visie
-        </h1>
-        <h3 class="sub revealUp">
-            Groei jou bedrijf op het world wide web.
-        </h3>
-        <a href="#" class="callToAction revealUp">
-            <p class="text">
-                Neem contact op
-            </p>
-            <img class="VC_arrow" src="assets/images/general/VC_arrow_white.svg"
-                 alt="call To Action, Pretty Arrow, Go to"/>
-        </a>
-    </div>
-
-    <a href="#" class="callToActionMobile" style="display: none">
-        <p class="text">
-            Neem contact op
-        </p>
-        <img class="VC_arrow" src="assets/images/general/VC_arrow_white.svg"
-             alt="call To Action, Pretty Arrow, Go to"/>
-        <img class="VC_arrow_gold" style="display: none" src="assets/images/general/VC-arrow.svg"
-             alt="call To Action, Pretty Arrow, Go to"/>
-    </a>
-
-
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy revealUp">
+            <div class="hero-label">Webproducten</div>
+            <h1 id="hero-title">Een website die bij je past.</h1>
+            <p>We ontwerpen en bouwen een website op maat. Van de eerste schets tot het onderhoud na de lancering.</p>
+            <a class="service-link" href="#webcases">
+                Bekijk ons werk
+                <img src="assets/images/general/VC-arrow.svg" alt="">
+            </a>
+        </div>
+        <div class="hero-image hero-laptop revealUpImg" role="group" aria-label="Websites op een laptop">
+            <div class="hero-slides">
+                <img class="is-active" src="assets/images/webproducts/intro/justestate.jpg" alt="JustEstate" fetchpriority="high">
+                <img src="assets/images/webproducts/intro/debrabantmakelaar.jpg" alt="De Brabant Makelaar">
+                <img src="assets/images/webproducts/intro/parochiesintjoris.jpg" alt="Parochie Sint Joris">
+            </div>
+        </div>
+    </section>
     <div class="circle_blur_gold"></div>
 
     <div class="Visual_Capture_portfolio">
@@ -224,7 +202,7 @@
 
     <div class="circle_blur_blue"></div>
 
-    <div class="VC_work_container">
+    <div class="VC_work_container" id="webcases">
         <div class="work_content">
             <h3 class="sub revealUp">
                 Websites op maat
@@ -236,6 +214,26 @@
         <div class="carousel_holder revealUp" id="work_content">
             <div id="VC_work_carousel" class="carousel">
                 <div class="carousel--wrap">
+                    <div class="VC_carousel case-justestate">
+                        <div class="VC_work_background"></div>
+                        <div class="VC_work_content row m-0 p-0">
+                            <div class="col-md-4 m-0 p-0">
+                                <a class="logo_href" href="https://justestate.nl" target="_blank" rel="noopener">
+                                    <img class="VC_work_logo" src="assets/images/webproducts/websites/JustEstate/logo-justestate.svg" alt="JustEstate">
+                                </a>
+                                <p class="VC_work_description">
+                                    Met JustEstate ontvangen makelaars biedingen op hun eigen website.
+                                    Van het eerste bod tot het biedlogboek houden ze alles op één plek.
+                                </p>
+                            </div>
+                            <div class="work_picture_holder col-md-8 m-0 p-0">
+                                <div class="VC_work">
+                                    <img src="assets/images/webproducts/intro/justestate.jpg" alt="JustEstate op desktop">
+                                    <img src="assets/images/webproducts/websites/JustEstate/justestate-mobile.jpg" alt="JustEstate op mobiel">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="VC_carousel">
                         <picture>
                             <source media="(min-width: 1200px)" type="image/webp"
@@ -252,17 +250,17 @@
                                     srcset="assets/images/webproducts/websites/DBM/webp/VC_DBM_background_MD.webp">
                             <source type="image/png"
                                     srcset="assets/images/webproducts/websites/DBM/png/VC_DBM_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
+                            <img class="VC_work_background" alt="">
                         </picture>
                         <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
+                            <div class="col-lg-4 col-md-4 m-0 p-0">
                                 <a class="logo_href" href="https://debrabantmakelaar.nl" target="_blank">
                                     <picture>
                                         <source type="image/webp"
                                                 srcset="assets/images/webproducts/websites/DBM/webp/VC_DBM_logo_MD.webp">
                                         <source type="image/png"
                                                 srcset="assets/images/webproducts/websites/DBM/png/VC_DBM_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
+                                        <img class="VC_work_logo" alt="De Brabant Makelaar">
                                     </picture>
                                 </a>
                                 <p class="VC_work_description">
@@ -271,7 +269,7 @@
                                     Biedsysteem op maat, open, transparant en makkelijk.
                                 </p>
                             </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
+                            <div class="work_picture_holder col-lg-8 col-md-8 m-0 p-0">
                                 <picture>
                                     <source media="(min-width: 768px)" type="image/webp"
                                             srcset="assets/images/webproducts/websites/DBM/webp/VC_DBM_work_LG.webp">
@@ -303,17 +301,17 @@
                                     srcset="assets/images/webproducts/websites/SJP/webp/VC_SJP_background_MD.webp">
                             <source type="image/png"
                                     srcset="assets/images/webproducts/websites/SJP/png/VC_SJP_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
+                            <img class="VC_work_background" alt="">
                         </picture>
                         <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href" href="#" target="_blank">
+                            <div class="col-lg-4 col-md-4 m-0 p-0">
+                                <a class="logo_href" href="https://parochiesintjoris.nl" target="_blank" rel="noopener">
                                     <picture>
                                         <source type="image/webp"
                                                 srcset="assets/images/webproducts/websites/SJP/webp/VC_SJP_logo_MD.webp">
                                         <source type="image/png"
                                                 srcset="assets/images/webproducts/websites/SJP/png/VC_SJP_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
+                                        <img class="VC_work_logo" alt="Parochie Sint Joris">
                                     </picture>
                                 </a>
                                 <p class="VC_work_description text-white">
@@ -322,7 +320,7 @@
                                     <br>Vind informatie over diensten, evenementen en betrokkenheid bij de parochie.
                                 </p>
                             </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
+                            <div class="work_picture_holder col-lg-8 col-md-8 m-0 p-0">
                                 <picture>
                                     <source media="(min-width: 768px)" type="image/webp"
                                             srcset="assets/images/webproducts/websites/SJP/webp/VC_SJP_work_LG.webp">
@@ -338,310 +336,19 @@
                             </div>
                         </div>
                     </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/GFM/png/VC_GFM_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_background.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/GFM/png/VC_GFM_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/GFM/png/VC_GFM_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
+                    <div class="VC_carousel case-oig">
+                        <div class="VC_work_background"></div>
                         <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href_white" href="https://grosfeldmakelaardij.nl" target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/GFM/png/VC_GFM_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
-                                    </picture>
-                                </a>
-                                <p class="VC_work_description text-white">
-                                    Makelaardij Grosfeld, presenteert haar aanbod aan kopers door gebruik te maken van
-                                    onze op maat gemaakte software, die middels een API informatie uit RealWorks ophaalt
-                                    en integreert op hun website.
-                                </p>
-                            </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/GFM/webp/VC_GFM_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/GFM/png/VC_GFM_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/PTM/png/VC_PTM_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_background.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/PTM/png/VC_PTM_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/PTM/png/VC_PTM_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
-                        <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href_white" href="https://www.thijssenmakelaars.nl" target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/PTM/png/VC_PTM_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
-                                    </picture>
-                                </a>
-                                <p class="VC_work_description text-white">
-                                    Paul Thijsen Makelaars & Taxateurs o.g. presenteert haar aanbod aan kopers door
-                                    gebruik te maken van onze op maat gemaakte software, die uit RealWorks middels een
-                                    API informatie ophaalt en integreert op hun website.
-                                </p>
-                            </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/PTM/webp/VC_PTM_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/PTM/png/VC_PTM_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/svwv/png/VC_SVWV_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_background_LG.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/svwv/png/VC_SVWWS_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/svwv/png/VC_SVWV_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
-                        <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href_white" href="https://www.stenekervanwestenvastgoed.nl"
-                                   target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/svwv/png/VC_SVWV_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
-                                    </picture>
-                                </a>
-                                <p class="VC_work_description text-white">
-                                    Steneker & van Westen vastgoed, presenteert haar aanbod aan kopers door gebruik te
-                                    maken van onze op maat gemaakte software, die informatie uit de RealWorks API
-                                    ophaalt en integreert op hun website.
-                                </p>
-                            </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/svwv/webp/VC_SVWV_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/svwv/png/VC_SVWV_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/BUG/png/VC_BUG_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_background.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/BUG/png/VC_BUG_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/BUG/png/VC_BUG_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
-                        <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href_white" href="https://bugsy-food.nl" target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/BUG/png/VC_BUG_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
-                                    </picture>
-                                </a>
-                                <p class="VC_work_description text-white">
-                                    De Specialist in het duur- en voedzame alternatief van vlees.<br>
-                                    Website & ontwerp op maat. Incl. Webshop
-                                </p>
-                            </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/BUG/webp/VC_BUG_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/BUG/png/VC_BUG_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/OWK/png/VC_OWK_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_background.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/OWK/png/VC_OWK_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/OWK/png/VC_OWK_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
-                        <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href" href="https://onswittekerkje.nl" target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/OWK/png/VC_OWK_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos" style="width: 5em">
-                                    </picture>
-                                </a>
+                            <div class="col-md-4 m-0 p-0">
+                                <img class="VC_work_logo" src="assets/images/webproducts/websites/OIG/omniboxx-logo.svg" alt="Omniboxx">
                                 <p class="VC_work_description">
-                                    Geniet van luxe en rust & “YES I DO” op een unieke historische & intieme locatie.
-                                    Bed & Breakfast, gastenverblijven, evenementen & trouwlocaties
-
+                                    Vincent maakte de Omniboxx Interface Guidelines (OIG).
+                                    Hierin legde hij vast hoe het team kleuren, typografie en knoppen gebruikt.
                                 </p>
                             </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/OWK/webp/VC_OWK_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/OWK/png/VC_OWK_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="VC_carousel">
-                        <picture>
-                            <source media="(min-width: 1200px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_background_LG.webp">
-                            <source media="(min-width: 1200px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/TBC/png/VC_TBC_background_LG.png">
-
-                            <source media="(min-width: 768px)" type="image/webp"
-                                    srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_background.webp">
-                            <source media="(min-width: 768px)" type="image/png"
-                                    srcset="assets/images/webproducts/websites/TBC/png/VC_TBC_background.png">
-
-                            <source type="image/webp"
-                                    srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_background_MD.webp">
-                            <source type="image/png"
-                                    srcset="assets/images/webproducts/websites/TBC/png/VC_TBC_background_MD.png">
-                            <img class="VC_work_background" alt="Work background Visual Capture x De Brabant Makelaar">
-                        </picture>
-                        <div class="VC_work_content row m-0 p-0">
-                            <div class="col-lg-4 col-md-4 col-sm-6 m-0 p-0">
-                                <a class="logo_href_white" href="https://tbcholding.com" target="_blank">
-                                    <picture>
-                                        <source type="image/webp"
-                                                srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_logo_MD.webp">
-                                        <source type="image/png"
-                                                srcset="assets/images/webproducts/websites/TBC/png/VC_TBC_logo_MD.png">
-                                        <img class="VC_work_logo" alt="Partner logos">
-                                    </picture>
-                                </a>
-                                <p class="VC_work_description text-white">
-
-                                    Een investeringsgroep gebaseerd in Eindhoven dat specialiseert in real estate.
-                                    Web portfolio & ontwerp op maat.
-
-                                </p>
-                            </div>
-                            <div class="work_picture_holder col-lg-8 col-md-8 col-sm-6 m-0 p-0">
-                                <picture>
-                                    <source media="(min-width: 768px)" type="image/webp"
-                                            srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_work_LG.webp">
-                                    <source media="(min-width: 768px)" type="image/png"
-                                            srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_work_LG.webp">
-
-                                    <source type="image/webp"
-                                            srcset="assets/images/webproducts/websites/TBC/webp/VC_TBC_work_MD.webp">
-                                    <source type="image/png"
-                                            srcset="assets/images/webproducts/websites/TBC/png/VC_TBC_work_MD.png">
-                                    <img class="VC_work" alt="Work of Visual Capture">
-                                </picture>
+                            <div class="work_picture_holder col-md-8 m-0 p-0">
+                                <img class="VC_work" src="assets/images/webproducts/websites/OIG/omniboxx-v3-preview.png"
+                                     alt="Voorbeelden van de schermen en componenten van Omniboxx">
                             </div>
                         </div>
                     </div>
@@ -800,11 +507,12 @@
         <div class="circle_blur_gold_footer"></div>
         <div class="circle_blur_blue_footer"></div>
 
-        <div class="footer-card container">
+        <div class="footer-card container" id="contact">
             <div class="row m-0">
                 <div class="col-lg-4 col-md-12 p-0">
                     <a href="index">
                         <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoWhite.png">
                             <source type="image/webp"
                                     srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoBlack.webp">
                             <source type="image/png"
@@ -813,6 +521,7 @@
                         </picture>
 
                         <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="assets/images/general/VC_logo/png/VisualCaptureLogoWhiteSmall.png">
                             <source type="image/webp"
                                     srcset="assets/images/general/VC_logo/webp/VisualCaptureLogoBlackSmall.webp">
                             <source type="image/png"
@@ -920,7 +629,7 @@
                             Privacy
                         </div>
                         <div class="copyright col-lg-6 col-md-12 p-0">
-                            @2023 Visual Capture
+                            &copy; <span class="copyright-year"></span> Visual Capture
                         </div>
                     </div>
                 </div>

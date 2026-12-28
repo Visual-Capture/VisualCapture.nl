@@ -19,58 +19,239 @@ body {
   cursor: pointer;
 }
 
-/*menu-menu*/
-.photoLandingImage {
-  width: 100%;
+.hero-label {
+  color: var(--yellow);
 }
 
-.picture-holder {
-  display: block;
+.hero-slides img:first-child {
+  object-position: center 80%;
 }
 
-/*desktop*/
-.portfolio-container {
-  padding: 3rem;
+h1.hero-captions {
+  max-width: 5.6em;
 }
 
-@media (min-width: 1200px) {
-  .portfolio-container {
-    width: 100%;
-    margin-right: auto;
-    margin-left: auto;
-    max-width: 1200px;
+.hero-captions {
+  display: grid;
+}
+.hero-captions span {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+}
+.hero-captions .is-active {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-captions .is-active {
+    transition: opacity 0.65s ease;
   }
 }
+
+.container.service-width {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.portfolio-container {
+  --gallery-gap: clamp(.75rem, 1.6vw, 1.25rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  padding-block: 3rem;
+}
+.portfolio-container img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .portfolio-intro-content {
-  padding: 0 0 0 15px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
 }
 
-.portrait {
+.portfolio-thumbnails {
+  display: grid;
+  gap: var(--gallery-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 575px) {
+  .portfolio-thumbnails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.portfolio-feature, .portfolio-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.portfolio-feature::before, .portfolio-tile::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+}
+.portfolio-feature > [aria-hidden=true], .portfolio-tile > [aria-hidden=true] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-feature > [aria-hidden=true], .portfolio-tile > [aria-hidden=true] {
+    transition: opacity 0s 0.85s;
+  }
+  .portfolio-feature > :is(img, .portfolio-video):not([aria-hidden=true]), .portfolio-tile > :is(img, .portfolio-video):not([aria-hidden=true]) {
+    z-index: 1;
+    transition: opacity 0.85s ease-in-out;
+  }
+  @starting-style {
+    .portfolio-feature > :is(img, .portfolio-video):not([aria-hidden=true]), .portfolio-tile > :is(img, .portfolio-video):not([aria-hidden=true]) {
+      opacity: 0;
+    }
+  }
+}
+
+#bruiloften .portfolio-feature::before {
+  aspect-ratio: 9/10;
+}
+
+.wedding-path {
+  scale: 1.17;
+  transform-origin: center 70%;
+}
+
+.wedding-forest {
+  object-position: center 89%;
+}
+
+@media (max-width: 480px) {
+  .wedding-path {
+    transform-origin: center bottom;
+  }
+  .wedding-forest {
+    object-position: center bottom;
+  }
+}
+.wedding-pergola {
+  object-position: center 22%;
+}
+
+.wedding-bouquet {
+  object-position: center bottom;
+  scale: 1.3;
+  transform-origin: 50% 90%;
+}
+
+.wedding-ceremony {
+  scale: 1.25;
+  transform-origin: left center;
+}
+
+.portfolio-shuffle {
+  grid-column: -2/-1;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--yellow);
+  cursor: pointer;
+}
+.portfolio-shuffle:hover, .portfolio-shuffle:focus-visible {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.portfolio-video {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.portfolio-video img {
+  height: 134%;
+  top: -17%;
+  filter: brightness(0.75);
+}
+.portfolio-video::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: clamp(2.8rem, 5vw, 3.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2v20l16-10Z' fill='%23121313'/%3E%3C/svg%3E") center/38% no-repeat;
+}
+.portfolio-video:hover::after, .portfolio-video:focus-visible::after {
+  background-color: var(--white);
+}
+.portfolio-video:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -3px;
+}
+
+.portfolio-player {
+  width: min(94vw, 64rem, 150vh);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: var(--dark);
+  color: var(--white);
+}
+.portfolio-player::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+.portfolio-player > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1.2rem;
+  font: 1rem Light, sans-serif;
+}
+.portfolio-player button {
+  background: transparent;
+  border: 0;
+  color: var(--yellow);
+  font-size: 2rem;
+  width: 3rem;
+  height: 3rem;
+  line-height: 1;
+}
+.portfolio-player iframe {
+  display: block;
   width: 100%;
-  bottom: 0;
-  padding: 5.5em 0 0 0;
+  aspect-ratio: 16/9;
+  border: 0;
 }
 
-.mini-portraits {
-  width: 100%;
-  padding: 0.5em;
-}
-
-.partners{
+.partners {
   width: 10em;
   border-radius: 15px;
-  //-webkit-box-shadow: rgba(0, 0, 0, 0.15) 0 8px 24px;
-  //-moz-box-shadow: rgba(0, 0, 0, 0.15) 0 8px 24px;
-  //box-shadow: rgba(0, 0, 0, 0.15) 0 8px 24px;
-  margin: 1em 0;
 }
 
+.portfolio-intro.portfolio-estate .title {
+  top: -1.3em;
+}
+
+.portfolio-intro {
+  position: relative;
+  display: grid;
+  padding-top: 5.5em;
+}
 .portfolio-intro .title {
   padding: 0 1em;
   top: 0;
   position: absolute;
   mix-blend-mode: difference;
-  z-index: 1;
+  z-index: 2;
 }
 .portfolio-intro .title .main {
   font: 4.2em Fancy-Semibold, sans-serif;
@@ -81,7 +262,7 @@ body {
 }
 
 .subTitle {
-  padding: 0.5em;
+  margin-block: auto;
 }
 .subTitle .main {
   font: 2.6em Fancy-Semibold, sans-serif;
@@ -91,8 +272,7 @@ body {
 }
 
 .Visual_Capture_portfolio {
-  overflow-x: hidden;
-  overflow-y: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -240,10 +420,12 @@ body {
     font: 1em ExtraLight, sans-serif;
   }
 }
-@media screen and (max-width: 768px) {
-  .portfolio-intro-content {
-    padding: 0;
+@media screen and (max-width: 991px) {
+  .portfolio-container {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+@media screen and (max-width: 800px) {
   .portfolio-intro .title {
     padding: 1.5em 0.5em;
     top: 0;
@@ -258,7 +440,7 @@ body {
     font: 1.2em ExtraLight, sans-serif;
   }
   .portfolio-container {
-    padding: 1rem;
+    padding-block: 1rem;
   }
 }
 @media screen and (max-width: 720px) {

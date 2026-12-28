@@ -465,9 +465,6 @@ html {
   .menu-bar .menu-item {
     font: 16px Regular, sans-serif;
   }
-  .menu-bar .menu-icon {
-    display: none;
-  }
   .VC_logo {
     display: none;
   }
@@ -826,6 +823,15 @@ html {
 }
 .menu-bar .menu-item:hover {
   transform: scale(0.98);
+}
+.menu-bar .menu-home {
+  display: flex;
+  padding: 0.5rem;
+  margin: -0.5rem;
+  border-radius: 0.5rem;
+}
+.menu-bar .menu-home:focus-visible {
+  outline: 2px solid var(--accent-text);
 }
 .menu-bar .menu-icon {
   opacity: 0.6;

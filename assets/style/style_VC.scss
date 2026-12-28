@@ -523,15 +523,8 @@ html {
     align-items: center;
   }
 
-  //jump here
-  .menu-bar{
-    .menu-item {
-      font: 16px Regular, sans-serif;
-    }
-
-    .menu-icon {
-      display: none;
-    }
+  .menu-bar .menu-item {
+    font: 16px Regular, sans-serif;
   }
 
   .VC_logo {
@@ -950,6 +943,17 @@ html {
     }
   }
 
+
+  .menu-home {
+    display: flex;
+    padding: .5rem;
+    margin: -.5rem;
+    border-radius: .5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-text);
+    }
+  }
 
   .menu-icon {
     opacity: 0.6;

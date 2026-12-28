@@ -1,16 +1,7 @@
-/*white mode*/
-/*body {*/
-/*    font: 20px Medium, sans-serif;*/
-/*    color: var(--dark);*/
-/*    background-color: var(--white);*/
-/*    margin: 0;*/
-/*}*/
-
-/*dark mode*/
 body {
   font: 20px Medium, sans-serif;
-  color: var(--white);
-  background-color: var(--dark);
+  color: var(--page-text);
+  background-color: var(--page-background);
   margin: 0;
   width: 100%;
   position: relative;
@@ -21,8 +12,12 @@ body {
   cursor: pointer;
 }
 
-.hero-label {
-  color: var(--yellow);
+.link {
+  color: var(--accent-text);
+
+  &:hover, &:focus-visible {
+    color: var(--page-text);
+  }
 }
 
 .hero-slides img:first-child {
@@ -161,17 +156,48 @@ h1.hero-captions {
   transform-origin: left center;
 }
 
-.portfolio-shuffle {
+.portfolio-action {
   grid-column: -2 / -1;
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 0;
+  min-height: 2.75rem;
+  background: transparent;
+  border: 0;
+  font: 1rem/1.4 Medium, sans-serif;
+  color: var(--accent-text);
+  text-align: right;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-right: .25rem;
+  }
+
+  &:hover, &:focus-visible {
+    color: var(--page-text);
+  }
+}
+
+.portfolio-shuffle {
+  align-self: flex-end;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--yellow);
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 1px solid var(--accent-text);
   border-radius: 50%;
   background: transparent;
-  color: var(--yellow);
+  color: var(--accent-text);
   cursor: pointer;
 
   &:hover, &:focus-visible {
@@ -214,18 +240,36 @@ h1.hero-captions {
   }
 }
 
-.portfolio-player {
-  width: min(94vw, 64rem, 150vh);
+html:has(.photo-rates[open]) {
+  overflow: hidden;
+}
+
+.portfolio-player, .photo-rates {
   margin: auto;
   padding: 0;
   border: 0;
   border-radius: 15px;
-  background: var(--dark);
-  color: var(--white);
+  background: var(--page-background);
+  color: var(--page-text);
 
   &::backdrop {
     background: rgba(0, 0, 0, .85);
   }
+
+  button {
+    background: transparent;
+    border: 0;
+    color: var(--accent-text);
+    font-size: 2rem;
+    width: 3rem;
+    height: 3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.portfolio-player {
+  width: min(94vw, 64rem, 150vh);
 
   > div {
     display: flex;
@@ -233,16 +277,6 @@ h1.hero-captions {
     justify-content: space-between;
     padding-left: 1.2rem;
     font: 1rem Light, sans-serif;
-  }
-
-  button {
-    background: transparent;
-    border: 0;
-    color: var(--yellow);
-    font-size: 2rem;
-    width: 3rem;
-    height: 3rem;
-    line-height: 1;
   }
 
   iframe {
@@ -256,6 +290,10 @@ h1.hero-captions {
 .partners {
   width: 10em;
   border-radius: 15px;
+
+  @media (prefers-color-scheme: light) {
+    filter: invert(1) hue-rotate(180deg);
+  }
 }
 
 .portfolio-intro.portfolio-estate .title {
@@ -271,6 +309,7 @@ h1.hero-captions {
     padding: 0 1em;
     top: 0;
     position: absolute;
+    color: var(--white);
     mix-blend-mode: difference;
     z-index: 2;
 
@@ -294,6 +333,221 @@ h1.hero-captions {
 
   .description {
     font: 1.3em ExtraLight, sans-serif;
+  }
+}
+
+.photo-rates, .wedding-page main {
+  font: clamp(1rem, 1.28vw, 1.15rem)/1.65 Light, sans-serif;
+
+  p {
+    line-height: 1.6 !important;
+  }
+
+  h3 {
+    font: clamp(1.6rem, 2.2vw, 2rem)/1.15 Fancy-Semibold, serif;
+    margin: 1.6rem 0 .6rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .55rem 1rem;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: normal;
+  }
+
+  dd {
+    font-family: Medium, sans-serif;
+    text-align: right;
+    margin: 0;
+  }
+}
+
+.photo-rates {
+  width: min(92vw, 48rem);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+
+  > div {
+    padding: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  h2 {
+    margin: 0;
+    font: clamp(1.45rem, 6vw, 3rem)/1.1 Fancy-Semibold, serif;
+  }
+
+  button {
+    flex-shrink: 0;
+    margin-right: -.65rem;
+  }
+
+  header + p {
+    margin-top: .5rem;
+    opacity: .5;
+  }
+
+  .rate-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    column-gap: 2rem;
+  }
+
+  p {
+    margin: 1.25rem 0 0;
+  }
+
+  .link {
+    display: inline-block;
+    margin-top: 1rem;
+  }
+}
+
+#tarieven-events {
+  width: min(92vw, 72rem);
+}
+
+.wedding-page {
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 5rem);
+  }
+
+  .hero-image {
+    object-fit: cover;
+  }
+
+  h2 {
+    margin-block: 1rem 1.5rem;
+    font: clamp(2.3rem, 4.3vw, 4rem)/1.07 Fancy-Semibold, serif;
+    text-wrap: balance;
+  }
+
+  .service-width {
+    margin-block: clamp(3rem, 7vw, 7rem);
+  }
+
+  .wedding-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 6vw, 6rem);
+
+    > img, .ceremony-portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .ceremony-portrait {
+      display: block;
+      overflow: hidden;
+
+      img {
+        display: block;
+        width: 155%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left 30%;
+      }
+    }
+  }
+
+  .wedding-prices {
+    scroll-margin-top: 2rem;
+
+    > p {
+      max-width: 74ch;
+    }
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-block: 2rem;
+
+    article {
+      display: flex;
+      flex-direction: column;
+      border-radius: 15px;
+      padding: clamp(1.25rem, 2.2vw, 2rem);
+      background-color: #e6eeeb;
+
+      @media (prefers-color-scheme: dark) {
+        background-color: #1d2825;
+      }
+    }
+
+    h3 {
+      margin-top: 0;
+      color: var(--accent-text);
+    }
+
+    dl {
+      margin-top: auto;
+      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      padding-top: 1rem;
+    }
+
+    dt:last-of-type, dd:last-of-type {
+      opacity: .5;
+    }
+  }
+
+  .wedding-contact {
+    text-align: center;
+    max-width: 38rem;
+
+    .wedding-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    a[href^="tel:"] {
+      color: var(--accent-text);
+      background: transparent;
+      white-space: nowrap;
+
+      &:hover, &:focus-visible {
+        color: var(--dark);
+        background: var(--yellow);
+      }
+    }
+
+    .link {
+      display: block;
+      margin-top: 1.2rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .wedding-story, .packages {
+      grid-template-columns: 1fr;
+    }
+
+    .wedding-story > img, .ceremony-portrait {
+      max-height: 34rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .hero h1 {
+      font-size: clamp(2.25rem, 11vw, 4rem);
+    }
   }
 }
 
@@ -472,7 +726,7 @@ h1.hero-captions {
 
   .subTitle {
     .main {
-      font: 2em Fancy-Semibold, sans-serif;
+      font: min(2em, 10vw) Fancy-Semibold, sans-serif;
     }
 
     .description {
@@ -515,7 +769,7 @@ h1.hero-captions {
 @media screen and (max-width: 720px) {
   .subTitle {
     .main {
-      font: 2em Fancy-Semibold, sans-serif;
+      font: min(2em, 10vw) Fancy-Semibold, sans-serif;
     }
 
     .description {
@@ -523,14 +777,4 @@ h1.hero-captions {
     }
   }
 
-}
-
-
-.footer {
-  .VC_logo {
-    color: var(--white);
-  }
-  .footer_desc {
-    color: var(--white);
-  }
 }

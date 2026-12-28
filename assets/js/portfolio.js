@@ -2,6 +2,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const controlsTemplate = document.querySelector('#portfolio-controls');
 const player = document.querySelector('.portfolio-player');
 const videoFrame = player.querySelector('iframe');
+const dialogs = document.querySelectorAll('.portfolio-player, .photo-rates');
 
 function setupPortfolio(section) {
     const feature = section.querySelector('.portfolio-feature');
@@ -13,7 +14,7 @@ function setupPortfolio(section) {
     const playback = controls.querySelector('.hero-playback');
     const shuffle = controls.querySelector('.portfolio-shuffle');
     feature.append(controls.querySelector('.hero-controls'));
-    section.append(shuffle);
+    section.querySelector('.portfolio-thumbnails').before(shuffle);
 
     let activeIndex = 0;
     let remainingTiles = [];
@@ -57,7 +58,7 @@ function setupPortfolio(section) {
         clearInterval(thumbnailTimer);
         playback.classList.toggle('is-playing', isPlaying);
         playback.setAttribute('aria-label', isPlaying ? 'Diavoorstelling pauzeren' : 'Diavoorstelling afspelen');
-        if (!isPlaying || !isVisible || player.open || document.hidden) return;
+        if (!isPlaying || !isVisible || document.querySelector('dialog[open]') || document.hidden) return;
 
         featureTimer = setInterval(() => selectFeature((activeIndex + 1) % selectors.length), 8000);
         thumbnailTimer = setInterval(shuffleTile, 3000);
@@ -84,7 +85,7 @@ function setupPortfolio(section) {
         updatePlayback();
     });
     document.addEventListener('visibilitychange', updatePlayback);
-    player.addEventListener('toggle', updatePlayback);
+    dialogs.forEach(dialog => dialog.addEventListener('toggle', updatePlayback));
 
     const observer = new IntersectionObserver(([entry]) => {
         isVisible = entry.isIntersecting;
@@ -106,8 +107,15 @@ document.querySelectorAll('.portfolio-video').forEach(link => {
     });
 });
 
-player.querySelector('button').addEventListener('click', () => player.close());
-player.addEventListener('click', event => {
-    if (event.target === player) player.close();
+document.querySelectorAll('.portfolio-action[aria-controls]').forEach(button => {
+    const rates = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => rates.showModal());
+});
+
+dialogs.forEach(dialog => {
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
 });
 player.addEventListener('close', () => videoFrame.removeAttribute('src'));

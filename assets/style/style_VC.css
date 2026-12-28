@@ -738,8 +738,8 @@ html {
   cursor: pointer;
 }
 
-.map_holder{
-    height: 28rem;
+.map_holder {
+  height: 28rem;
 }
 
 .welcome_visual_capture {
@@ -751,15 +751,20 @@ html {
   margin: 1em 0;
 }
 
-.revealUp {
-  opacity: 0;
-  visibility: hidden;
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
 }
-
-.revealUp1 {
-  animation-delay: 250ms;
-  opacity: 0;
-  visibility: hidden;
+.is-revealed {
+  animation: reveal-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.is-revealed.revealUp1 {
+  animation-delay: 200ms;
+}
+.is-revealed.revealUp2 {
+  animation-delay: 400ms;
 }
 
 .menu-bar {

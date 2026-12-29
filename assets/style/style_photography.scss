@@ -479,6 +479,16 @@ html:has(.photo-rates[open]) {
       font-size: 1rem;
     }
 
+    .featured-package {
+      @media (min-width: 901px) {
+        top: -.625rem;
+      }
+
+      .card-content {
+        background-color: color-mix(in srgb, var(--card-color), var(--yellow) 6%);
+      }
+    }
+
     .card-icon {
       align-self: center;
       margin: .5rem 0 1.75rem;

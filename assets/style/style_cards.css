@@ -3,7 +3,7 @@
   --bg-color: #575757;
   --card-color: #ffffff;
   --hover-card: rgb(208, 184, 102, .0625);
-  --hover-card-border: rgb(208, 184, 102, .15);
+  --hover-card-border: rgb(208, 184, 102, .3);
 }
 
 .card-container {

@@ -428,13 +428,13 @@ html:has(.photo-rates[open]) {
   padding: clamp(1rem, 2vw, 1.5rem);
   font-size: 1rem;
 }
+.wedding-page .packages .featured-package {
+  --hover-card: rgb(208, 184, 102, .09);
+}
 @media (min-width: 901px) {
   .wedding-page .packages .featured-package {
     top: -0.625rem;
   }
-}
-.wedding-page .packages .featured-package .card-content {
-  background-color: color-mix(in srgb, var(--card-color), var(--yellow) 6%);
 }
 .wedding-page .packages .card-icon {
   align-self: center;

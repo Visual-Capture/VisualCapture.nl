@@ -480,12 +480,10 @@ html:has(.photo-rates[open]) {
     }
 
     .featured-package {
+      --hover-card: rgb(208, 184, 102, .09);
+
       @media (min-width: 901px) {
         top: -.625rem;
-      }
-
-      .card-content {
-        background-color: color-mix(in srgb, var(--card-color), var(--yellow) 6%);
       }
     }
 

@@ -1,10 +1,31 @@
-document.getElementById("cards").onmousemove = e => {
-    for (const card of document.getElementsByClassName("card")) {
-        const rect = card.getBoundingClientRect(),
-            x = e.clientX - rect.left,
-            y = e.clientY - rect.top;
+const cards = Array.from(document.querySelectorAll('#cards > .card'));
+let pointer = null;
 
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
+// Let the border gradient fade out naturally beyond the edge of the card group.
+function updateCardGlow() {
+    if (!pointer) return;
+
+    const bounds = cards.map(card => card.getBoundingClientRect());
+    cards.forEach((card, index) => {
+        card.style.setProperty('--mouse-x', (pointer.x - bounds[index].left) + 'px');
+        card.style.setProperty('--mouse-y', (pointer.y - bounds[index].top) + 'px');
+    });
+}
+
+function clearCardGlow() {
+    pointer = null;
+    for (const card of cards) {
+        card.style.removeProperty('--mouse-x');
+        card.style.removeProperty('--mouse-y');
     }
 }
+
+document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    pointer = { x: event.clientX, y: event.clientY };
+    updateCardGlow();
+});
+
+document.addEventListener('scroll', updateCardGlow);
+document.documentElement.addEventListener('pointerleave', clearCardGlow);
+window.addEventListener('blur', clearCardGlow);

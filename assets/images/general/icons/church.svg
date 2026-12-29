@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="church" viewBox="0 0 88 88" fill="none"
+     stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+    <path fill="var(--yellow)" stroke="none" d="M12 52 28 41v36H12zm64 0L60 41v36h16zM36 78V63a8 8 0 0 1 16 0v15z"/>
+    <path d="M44 3v20m-8-13h16M21 43l23-21 23 21M28 37v41h32V37M5 78h78M6 55l22-15m32 0 22 15"/>
+    <circle cx="44" cy="41" r="4" fill="currentColor" stroke="none"/>
+</svg>

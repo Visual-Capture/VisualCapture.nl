@@ -202,6 +202,10 @@ html {
     width: clamp(8rem, 14vw, 12rem);
   }
 
+  .service-monogram {
+    display: none;
+  }
+
   .service-link {
     justify-self: end;
     padding: .48em .95em;
@@ -418,7 +422,7 @@ html {
   }
 }
 
-@media (max-width: 680px) {
+@media (width < 768px) {
   .service-header {
     grid-template-columns: auto 1fr;
     gap: .75rem;
@@ -431,8 +435,14 @@ html {
       min-height: 44px;
     }
 
-    picture img {
-      width: clamp(6.25rem, 28vw, 7.5rem);
+    picture {
+      display: none;
+    }
+
+    .service-monogram {
+      display: block;
+      width: clamp(3.5rem, 15vw, 4rem);
+      fill: var(--page-text);
     }
   }
 }

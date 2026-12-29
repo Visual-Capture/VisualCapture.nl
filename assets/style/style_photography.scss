@@ -328,11 +328,7 @@ html:has(.photo-rates[open]) {
   margin-block: auto;
 
   .main {
-    font: 2.6em Fancy-Semibold, sans-serif;
-  }
-
-  .description {
-    font: 1.3em ExtraLight, sans-serif;
+    font-size: min(2em, 10vw);
   }
 }
 
@@ -344,7 +340,7 @@ html:has(.photo-rates[open]) {
   }
 
   h3 {
-    font: clamp(1.6rem, 2.2vw, 2rem)/1.15 Fancy-Semibold, serif;
+    font: clamp(1.125rem, 1.5vw, 1.25rem)/1.35 SemiBold, sans-serif;
     margin: 1.6rem 0 .6rem;
   }
 
@@ -473,25 +469,28 @@ html:has(.photo-rates[open]) {
 
   .packages {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
     margin-block: 2rem;
 
-    article {
-      display: flex;
-      flex-direction: column;
-      border-radius: 15px;
-      padding: clamp(1.25rem, 2.2vw, 2rem);
-      background-color: #e6eeeb;
+    .card-content {
+      margin: 2px;
+      padding: clamp(1rem, 2vw, 1.5rem);
+      font-size: 1rem;
+    }
 
-      @media (prefers-color-scheme: dark) {
-        background-color: #1d2825;
-      }
+    .card-icon {
+      align-self: center;
+      margin: .5rem 0 1.75rem;
     }
 
     h3 {
       margin-top: 0;
-      color: var(--accent-text);
+    }
+
+    p {
+      font-family: ExtraLight, sans-serif;
+      margin-bottom: 1.25rem;
     }
 
     dl {
@@ -507,7 +506,17 @@ html:has(.photo-rates[open]) {
 
   .wedding-contact {
     text-align: center;
-    max-width: 38rem;
+
+    @media (max-width: 460px) {
+      h2 {
+        font-size: 8vw;
+      }
+    }
+
+    p {
+      max-width: 38rem;
+      margin-inline: auto;
+    }
 
     .wedding-actions {
       display: flex;
@@ -690,19 +699,6 @@ html:has(.photo-rates[open]) {
 
 }
 
-//desktop
-@media screen and (min-width: 1900px) {
-  .subTitle {
-    .main {
-      font: 2.8em Fancy-Semibold, sans-serif;
-    }
-
-    .description {
-      font: 1.4em ExtraLight, sans-serif;
-    }
-  }
-}
-
 //tablet
 @media screen and (max-width: 996px) {
 
@@ -721,16 +717,6 @@ html:has(.photo-rates[open]) {
         padding-top: 0.6em;
         font: 1.4em ExtraLight, sans-serif;
       }
-    }
-  }
-
-  .subTitle {
-    .main {
-      font: min(2em, 10vw) Fancy-Semibold, sans-serif;
-    }
-
-    .description {
-      font: 1em ExtraLight, sans-serif;
     }
   }
 
@@ -764,17 +750,4 @@ html:has(.photo-rates[open]) {
   .portfolio-container {
     padding-block: 1rem;
   }
-}
-
-@media screen and (max-width: 720px) {
-  .subTitle {
-    .main {
-      font: min(2em, 10vw) Fancy-Semibold, sans-serif;
-    }
-
-    .description {
-      font: 1em ExtraLight, sans-serif;
-    }
-  }
-
 }

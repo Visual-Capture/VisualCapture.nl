@@ -219,6 +219,11 @@ body{
 
 
 @media screen and (min-width: 768px) {
+  .home-wordmark {
+    display: block;
+    top: 0;
+  }
+
   .VC_options {
     position: relative;
   }
@@ -310,7 +315,11 @@ body{
   }
 }
 
-@media screen and (max-width: 768px) {
+.home-monogram {
+  display: none;
+}
+
+@media screen and (width < 768px) {
   .mobile_overlay {
     background: rgb(255, 255, 255);
     background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, .50) 100%);
@@ -321,26 +330,18 @@ body{
     left: 0;
     z-index: 1;
   }
-  .VC_logo {
-    display: none;
+
+  .home-monogram {
+    display: block;
+    top: 1.125rem;
+    margin-top: 0;
+    width: clamp(3.5rem, 15vw, 4rem);
+    fill: var(--white);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45));
   }
+}
 
-  .VC_logo_mobile {
-    display: block !important;
-    margin-top: 2.5em;
-    font: 28px Bold, sans-serif;
-    text-decoration: none;
-    color: var(--dark);
-    position: absolute;
-    /*top: 35px;*/
-    left: 50%;
-    transform: translate(-50%);
-    width: 25%;
-    text-align: center;
-    z-index: 3;
-
-  }
-
+@media screen and (max-width: 768px) {
   .VC_options {
     padding: 0 !important;
     margin: 0 !important;

@@ -4,6 +4,12 @@ body {
   background-color: var(--page-background);
   margin: 0;
 }
+@media (max-width: 1000px) {
+  body {
+    align-items: flex-start;
+    overflow: auto;
+  }
+}
 
 html {
   overflow-x: hidden;
@@ -124,6 +130,24 @@ h4 {
 .web-services p {
   font: 1.05rem Light, sans-serif;
   line-height: 1.6 !important;
+}
+.web-services .web-results {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1.25rem clamp(1rem, 3vw, 2.5rem);
+  margin-block: 2rem;
+}
+.web-services .web-results p {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.web-services .web-results strong {
+  color: var(--accent-text);
+  font: clamp(1.75rem, 4vw, 3.25rem)/1.1 Fancy-Semibold, serif;
 }
 .web-services p + h3 {
   border-top: 1px solid var(--yellow);
@@ -537,14 +561,8 @@ h4 {
 }
 
 @media (prefers-color-scheme: dark) {
-  .visual-capture-container {
-    --card-color: #222426;
-  }
-  .card {
-    background-color: rgba(255, 255, 255, 0.12);
-  }
-  .card-picture {
-    filter: invert(0.75) hue-rotate(180deg) brightness(1.75);
+  picture.card-picture .card-icon {
+    filter: grayscale(var(--grayscale)) invert(0.75) hue-rotate(180deg) brightness(1.75);
   }
   .circle_blur_gold {
     opacity: 0.25;

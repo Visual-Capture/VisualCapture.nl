@@ -303,10 +303,7 @@ html:has(.photo-rates[open]) {
   margin-block: auto;
 }
 .subTitle .main {
-  font: 2.6em Fancy-Semibold, sans-serif;
-}
-.subTitle .description {
-  font: 1.3em ExtraLight, sans-serif;
+  font-size: min(2em, 10vw);
 }
 
 .photo-rates, .wedding-page main {
@@ -316,7 +313,7 @@ html:has(.photo-rates[open]) {
   line-height: 1.6 !important;
 }
 .photo-rates h3, .wedding-page main h3 {
-  font: clamp(1.6rem, 2.2vw, 2rem)/1.15 Fancy-Semibold, serif;
+  font: clamp(1.125rem, 1.5vw, 1.25rem)/1.35 SemiBold, sans-serif;
   margin: 1.6rem 0 0.6rem;
 }
 .photo-rates dl, .wedding-page main dl {
@@ -422,25 +419,25 @@ html:has(.photo-rates[open]) {
 }
 .wedding-page .packages {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
   margin-block: 2rem;
 }
-.wedding-page .packages article {
-  display: flex;
-  flex-direction: column;
-  border-radius: 15px;
-  padding: clamp(1.25rem, 2.2vw, 2rem);
-  background-color: #e6eeeb;
+.wedding-page .packages .card-content {
+  margin: 2px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  font-size: 1rem;
 }
-@media (prefers-color-scheme: dark) {
-  .wedding-page .packages article {
-    background-color: #1d2825;
-  }
+.wedding-page .packages .card-icon {
+  align-self: center;
+  margin: 0.5rem 0 1.75rem;
 }
 .wedding-page .packages h3 {
   margin-top: 0;
-  color: var(--accent-text);
+}
+.wedding-page .packages p {
+  font-family: ExtraLight, sans-serif;
+  margin-bottom: 1.25rem;
 }
 .wedding-page .packages dl {
   margin-top: auto;
@@ -452,7 +449,15 @@ html:has(.photo-rates[open]) {
 }
 .wedding-page .wedding-contact {
   text-align: center;
+}
+@media (max-width: 460px) {
+  .wedding-page .wedding-contact h2 {
+    font-size: 8vw;
+  }
+}
+.wedding-page .wedding-contact p {
   max-width: 38rem;
+  margin-inline: auto;
 }
 .wedding-page .wedding-contact .wedding-actions {
   display: flex;
@@ -608,14 +613,6 @@ html:has(.photo-rates[open]) {
   font: 1em Medium, sans-serif;
 }
 
-@media screen and (min-width: 1900px) {
-  .subTitle .main {
-    font: 2.8em Fancy-Semibold, sans-serif;
-  }
-  .subTitle .description {
-    font: 1.4em ExtraLight, sans-serif;
-  }
-}
 @media screen and (max-width: 996px) {
   .portfolio-intro .title {
     padding: 1em 1em;
@@ -629,12 +626,6 @@ html:has(.photo-rates[open]) {
   .portfolio-intro .title .sub {
     padding-top: 0.6em;
     font: 1.4em ExtraLight, sans-serif;
-  }
-  .subTitle .main {
-    font: min(2em, 10vw) Fancy-Semibold, sans-serif;
-  }
-  .subTitle .description {
-    font: 1em ExtraLight, sans-serif;
   }
 }
 @media screen and (max-width: 991px) {
@@ -658,14 +649,6 @@ html:has(.photo-rates[open]) {
   }
   .portfolio-container {
     padding-block: 1rem;
-  }
-}
-@media screen and (max-width: 720px) {
-  .subTitle .main {
-    font: min(2em, 10vw) Fancy-Semibold, sans-serif;
-  }
-  .subTitle .description {
-    font: 1em ExtraLight, sans-serif;
   }
 }
 

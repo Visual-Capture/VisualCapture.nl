@@ -3,8 +3,8 @@
   --card-color: #ffffff;
 
 
-  --hover-card: rgb(208, 184, 102, .25);
-  --hover-card-border: rgb(208, 184, 102, .6);
+  --hover-card: rgb(208, 184, 102, .0625);
+  --hover-card-border: rgb(208, 184, 102, .15);
 }
 
 .card-container {
@@ -16,7 +16,7 @@
   padding: 0px;
 }
 
-#cards {
+.card-container #cards {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
@@ -24,44 +24,47 @@
   width: 100%;
 }
 
-#cards:hover > .card::after {
+.card:hover::before {
   opacity: 1;
+}
+
+.card-container .card {
+  cursor: pointer;
+  height: 320px;
+  width: 320px;
+  margin: 5em 0;
 }
 
 .card {
   background-color: rgba(255, 255, 255, 0.5);
-  //border-radius: 10px;
-  cursor: pointer;
   display: flex;
-  height: 320px;
   flex-direction: column;
   position: relative;
-  width: 320px;
   border-radius: 15px;
   -webkit-box-shadow: rgb(0 0 0 / 15%) 0 8px 24px;
   -moz-box-shadow: rgba(0, 0, 0, 0.15) 0 8px 24px;
   box-shadow: rgb(0 0 0 / 15%) 0 8px 24px;
-  margin: 5em 0;
-}
-
-.card:hover::before {
-  opacity: 1;
+  @media (prefers-color-scheme: dark) {
+    --card-color: #222426;
+    background-color: rgba(255, 255, 255, .12);
+  }
 }
 
 .card::before,
 .card::after {
   border-radius: inherit;
   content: "";
+  pointer-events: none;
   height: 100%;
   left: 0px;
-  opacity: 0;
   position: absolute;
   top: 0px;
-  transition: opacity 500ms;
   width: 100%;
 }
 
 .card::before {
+  opacity: 0;
+  transition: opacity 500ms;
   background: radial-gradient(
                   800px circle at var(--mouse-x) var(--mouse-y),
                   var(--hover-card),
@@ -79,21 +82,23 @@
   z-index: 1;
 }
 
-.card-picture{
-  text-align: center;
-  margin: 1.2em 0 1em 0;
+.card-picture {
+  display: grid;
+  place-items: center;
+  margin: 1.2em 0 1em;
 }
 
-.card-icon{
+.card-icon {
+  --grayscale: 1;
+  width: 88px;
   height: 88px;
-  z-index: 2;
-  filter: grayscale(1);
-  transition: .25s ease-in-out;
+  pointer-events: none;
+  filter: grayscale(var(--grayscale));
+  transition: filter .25s ease-in-out;
 }
 
-
-.card:hover .card-icon{
-  filter: grayscale(0);
+.card:hover .card-icon {
+  --grayscale: 0;
 }
 
 .card > .card-content {
@@ -102,10 +107,14 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.card-container .card-content {
   inset: 2px;
   padding: 10px;
   position: absolute;
-  z-index: 2;
 }
 
 /* -- ↓ ↓ ↓ extra card content styles ↓ ↓ ↓ -- */
@@ -177,17 +186,12 @@ i {
 /* -- ↓ ↓ ↓ some responsiveness ↓ ↓ ↓ -- */
 
 @media(max-width: 1000px) {
-  body {
-    align-items: flex-start;
-    overflow: auto;
-  }
-
-  #cards {
+  .card-container #cards {
     max-width: 1000px;
     padding: 10px 0px;
   }
 
-  .card {
+  .card-container .card {
     flex-shrink: 1;
     width: calc(70% - 4px);
     margin: 0;
@@ -196,16 +200,13 @@ i {
 }
 
 @media(max-width: 500px) {
-  .card {
+  .card-container .card {
     height: 300px;
     width: 80%;
   }
 
-  .card-icon{
-    height: 88px;
-    z-index: 2;
-    filter: grayscale(0);
-    transition: .25s ease-in-out;
+  .card-icon {
+    --grayscale: 0;
   }
 
   .card-image {
@@ -231,7 +232,7 @@ i {
 }
 
 @media(max-width: 320px) {
-  .card {
+  .card-container .card {
     width: 100%;
   }
 }
